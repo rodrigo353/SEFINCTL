@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Empresa | Sistema Gestor de Datos (SGD)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gov: {
+              blue: '#0B1F3A',
+              blueDark: '#071426',
+              blueHover: '#15345E',
+              blueLight: '#EEF3F9',
+              gold: '#D4AF37',
+              goldDark: '#B59124',
+              goldLight: '#FAF5E4',
+              border: '#CBD5E1'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #F8FAFC; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ======================================================================= -->
+  <!-- PANTALLA 1: LOGIN CORPORATIVO OPCIÓN 3 (ENTRADA PRINCIPAL INDEX.HTML)   -->
+  <!-- ======================================================================= -->
+  <div id="loginView" class="flex-grow flex flex-col lg:flex-row min-h-screen border-t-4 border-gov-gold fade-in">
+
+    <!-- COLUMNA IZQUIERDA (35%): BARRA OSCURA AZUL INSTITUCIONAL + ICONO DORADO -->
+    <section class="lg:w-[35%] bg-gov-blue text-white p-8 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r-2 border-gov-gold relative overflow-hidden">
+      <!-- Detalle geométrico sutil de fondo -->
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full border border-gov-gold/15 pointer-events-none"></div>
+      <div class="absolute -bottom-12 -left-12 w-56 h-56 rounded-full border border-gov-gold/10 pointer-events-none"></div>
+
+      <!-- Cabecera Superior de Marca -->
+      <div class="flex items-center space-x-2 text-xs font-bold tracking-widest uppercase text-gov-gold">
+        <span class="w-2 h-2 rounded-full bg-gov-gold"></span>
+        <span>Plataforma Oficial</span>
+      </div>
+
+      <!-- Centro: Isotipo Hexagonal SVG en Azul Oscuro, Blanco y Dorado + Mi Empresa -->
+      <div class="my-10 lg:my-0 flex flex-col items-center text-center z-10">
+        <div class="w-28 h-28 rounded-2xl bg-gov-blueDark border-2 border-gov-gold shadow-lg flex items-center justify-center mb-6 p-3">
+          <!-- Icono SVG Corporativo "Mi Empresa" -->
+          <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Hexágono Exterior Dorado -->
+            <polygon points="50,5 91,28 91,72 50,95 9,72 9,28" stroke="#D4AF37" stroke-width="4" fill="#0B1F3A"/>
+            <!-- Hexágono Interior Fino Blanco -->
+            <polygon points="50,13 84,32 84,68 50,87 16,68 16,32" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.35" fill="none"/>
+            <!-- Pilares Arquitectónicos / Bóveda Institucional en Blanco y Dorado -->
+            <path d="M30 66H70" stroke="#D4AF37" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M34 61V43M44.5 61V43M55.5 61V43M66 61V43" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- Frontón Superior Dorado -->
+            <polygon points="50,25 71,38 29,38" fill="#D4AF37"/>
+            <!-- Punto Central Azul Oscuro -->
+            <circle cx="50" cy="33.5" r="2" fill="#0B1F3A"/>
+          </svg>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-wider uppercase text-white">
+          MI EMPRESA
+        </h1>
+        <div class="w-16 h-0.5 bg-gov-gold my-3"></div>
+        <p class="text-sm font-medium text-slate-200 tracking-wide">
+          Administración de Bienes y Fichas
+        </p>
+        <p class="text-xs text-slate-400 mt-3 max-w-xs leading-relaxed">
+          Sistema centralizado para el control patrimonial, registro de activos y trazabilidad documental.
+        </p>
+      </div>
+
+      <!-- Pie de Columna Izquierda -->
+      <div class="pt-6 border-t border-slate-700/80 text-center lg:text-left">
+        <p class="text-[11px] font-semibold tracking-wider uppercase text-gov-gold">
+          Versión 2.1 • Control RBAC
+        </p>
+        <p class="text-[11px] text-slate-400 mt-0.5">
+          Conexión segura con Google Workspace
+        </p>
+      </div>
+    </section>
+
+    <!-- PANEL DERECHO (65%): ACCESO SIN CONTRASEÑA + INDICADOR DE ROLES -->
+    <section class="lg:w-[65%] bg-white p-6 sm:p-12 flex flex-col justify-between relative">
+      <!-- Botón discreto de configuración de servidor API arriba a la derecha -->
+      <div class="flex justify-end">
+        <button type="button" onclick="toggleApiSettingsModal(true)" title="Configurar conexión Google Apps Script"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-medium text-slate-500 hover:text-gov-blue border border-gov-border hover:border-gov-blue rounded transition">
+          <i data-lucide="settings" class="w-3.5 h-3.5 text-gov-goldDark"></i>
+          <span>Conexión API</span>
+        </button>
+      </div>
+
+      <!-- Contenedor Central del Formulario de Login -->
+      <div class="w-full max-w-lg mx-auto my-auto py-6">
+        <div class="mb-6">
+          <span class="inline-block px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-gov-blueLight text-gov-blue border border-gov-border rounded mb-2">
+            Control de Acceso
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-gov-blue tracking-tight">
+            PORTAL DE GESTIÓN — MI EMPRESA
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Ingrese su identificador de usuario autorizado para acceder al sistema.
+          </p>
+          <div class="h-0.5 w-full bg-slate-200 mt-4 relative">
+            <div class="h-0.5 w-24 bg-gov-gold absolute left-0 top-0"></div>
+          </div>
+        </div>
+
+        <form onsubmit="handleRoleLogin(event)" class="space-y-5">
+          <div>
+            <label for="loginUsername" class="block text-xs font-bold text-gov-blue uppercase tracking-wider mb-1.5">
+              Usuario del Sistema
+            </label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gov-blue">
+                <i data-lucide="user-check" class="w-4 h-4"></i>
+              </div>
+              <input type="text" id="loginUsername" required autocomplete="off"
+                placeholder='Escribe "admin" o "user"'
+                class="w-full pl-10 pr-4 py-3 text-sm bg-white border border-gov-border rounded focus:border-gov-blue focus:ring-2 focus:ring-gov-blue/15 outline-none transition font-medium text-gov-blue" />
+            </div>
+          </div>
+
+          <!-- Tarjetas Informativas de Niveles de Acceso (RBAC) -->
+          <div class="pt-1">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+              Niveles de Acceso del Sistema:
+            </p>
+            <div class="space-y-2.5">
+              <!-- Perfil Admin -->
+              <div onclick="quickFillUser('admin')"
+                class="p-3 border border-gov-border hover:border-gov-blue rounded bg-slate-50/70 hover:bg-gov-blueLight/50 cursor-pointer transition flex items-center justify-between group">
+                <div class="flex items-center space-x-3">
+                  <div class="w-8 h-8 rounded bg-gov-blue text-gov-gold flex items-center justify-center shrink-0">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="flex items-center space-x-2">
+                      <span class="text-xs font-bold text-gov-blue font-mono">admin</span>
+                      <span class="text-[10px] font-bold uppercase px-1.5 py-0.2 bg-gov-blue text-white rounded">Administrador</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-0.5">Listar • Agregar • Modificar • Eliminar registros</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-semibold text-gov-blue opacity-0 group-hover:opacity-100 transition">Usar &rarr;</span>
+              </div>
+
+              <!-- Perfil User -->
+              <div onclick="quickFillUser('user')"
+                class="p-3 border border-gov-border hover:border-gov-goldDark rounded bg-slate-50/70 hover:bg-gov-goldLight/40 cursor-pointer transition flex items-center justify-between group">
+                <div class="flex items-center space-x-3">
+                  <div class="w-8 h-8 rounded bg-white border border-gov-gold text-gov-blue flex items-center justify-center shrink-0">
+                    <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="flex items-center space-x-2">
+                      <span class="text-xs font-bold text-gov-blue font-mono">user</span>
+                      <span class="text-[10px] font-bold uppercase px-1.5 py-0.2 bg-gov-gold text-gov-blue rounded">Asistente</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-0.5">Listar • Agregar registros de fichas</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-semibold text-gov-goldDark opacity-0 group-hover:opacity-100 transition">Usar &rarr;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mensaje de Error de Validación -->
+          <div id="loginErrorBox" class="hidden p-3 rounded border border-gov-gold bg-gov-goldLight text-xs text-gov-blue flex items-start space-x-2">
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5 text-gov-goldDark"></i>
+            <span id="loginErrorText"></span>
+          </div>
+
+          <button type="submit"
+            class="w-full py-3.5 px-5 bg-gov-blue hover:bg-gov-blueHover text-white font-bold text-xs uppercase tracking-widest rounded border-b-4 border-gov-gold flex items-center justify-center space-x-2 shadow-sm transition cursor-pointer">
+            <span>INICIAR SESIÓN</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-gov-gold"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- Pie del Panel Derecho -->
+      <div class="text-center sm:text-left border-t border-slate-200 pt-4 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400">
+        <span>&copy; 2026 Mi Empresa — Todos los derechos reservados</span>
+        <span>Acceso exclusivo para personal autorizado</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL DISCRETO DE CONFIGURACIÓN API (URL APPS SCRIPT + TOKEN)           -->
+  <!-- ======================================================================= -->
+  <div id="apiSettingsModal" class="hidden fixed inset-0 bg-gov-blueDark/50 backdrop-blur-[1px] z-50 flex items-center justify-center p-4">
+    <div class="bg-white border border-gov-border rounded-lg shadow-xl w-full max-w-md overflow-hidden fade-in">
+      <div class="bg-gov-blue px-5 py-3.5 border-b-2 border-gov-gold flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white uppercase tracking-wider">Parámetros de Conexión API</h3>
+        <button type="button" onclick="toggleApiSettingsModal(false)" class="text-slate-300 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="saveApiSettings(event)" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gov-blue uppercase mb-1">URL Google Apps Script (/exec)</label>
+          <input type="url" id="configApiUrl" required
+            class="w-full px-3 py-2 text-xs border border-gov-border rounded focus:border-gov-blue outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gov-blue uppercase mb-1">Token de Seguridad (API_TOKEN)</label>
+          <input type="text" id="configApiToken" required
+            class="w-full px-3 py-2 text-xs border border-gov-border rounded focus:border-gov-blue outline-none font-mono" />
+        </div>
+        <div class="flex justify-end space-x-2 pt-2">
+          <button type="button" onclick="toggleApiSettingsModal(false)"
+            class="px-3.5 py-2 text-xs font-semibold border border-gov-border rounded hover:bg-slate-50">
+            Cancelar
+          </button>
+          <button type="submit"
+            class="px-4 py-2 text-xs font-bold bg-gov-blue text-white rounded border-b-2 border-gov-gold hover:bg-gov-blueHover">
+            Guardar Parámetros
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- PANTALLA 2: ESPACIO DE TRABAJO CRUD (CONTROLADO POR ROL ADMIN / USER)   -->
+  <!-- ======================================================================= -->
+  <div id="appShell" class="hidden flex-grow flex flex-col min-h-screen">
+
+    <!-- HEADER SUPERIOR INSTITUCIONAL -->
+    <header class="bg-gov-blue text-white border-t-4 border-gov-gold border-b border-slate-800 sticky top-0 z-30">
+      <div class="w-full px-4 sm:px-6 h-14 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded border border-slate-600 text-slate-200 hover:bg-gov-blueHover">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="flex items-center space-x-2.5">
+            <!-- Mini Isotipo SVG en Header -->
+            <div class="w-8 h-8 rounded border border-gov-gold bg-gov-blueDark flex items-center justify-center p-1">
+              <svg viewBox="0 0 100 100" class="w-full h-full" fill="none">
+                <polygon points="50,5 91,28 91,72 50,95 9,72 9,28" stroke="#D4AF37" stroke-width="5" fill="#0B1F3A"/>
+                <polygon points="50,25 71,38 29,38" fill="#D4AF37"/>
+                <path d="M34 61V43M50 61V43M66 61V43" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center space-x-2">
+                <span class="font-bold tracking-wider text-sm sm:text-base">MI EMPRESA</span>
+                <span class="text-gov-gold font-light">|</span>
+                <span class="hidden sm:inline text-xs font-medium text-slate-200 tracking-wide">SISTEMA GESTOR DE DATOS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controles Rápidos + Distintivo de Rol Activo -->
+        <div class="flex items-center space-x-1.5 sm:space-x-2">
+          <!-- Badge de Usuario y Rol -->
+          <div id="activeRoleBadge" class="px-2.5 py-1 rounded border border-gov-gold/60 bg-gov-blueDark text-[11px] flex items-center space-x-1.5 mr-1">
+            <i data-lucide="user" class="w-3.5 h-3.5 text-gov-gold"></i>
+            <span id="headerUserLabel" class="font-bold text-white uppercase">ADMIN</span>
+            <span class="text-gov-gold">•</span>
+            <span id="headerRoleLabel" class="text-gov-gold font-semibold">Administrador</span>
+          </div>
+
+          <button onclick="switchOperation(state.currentSheet, 'list')" title="Listado Principal"
+            class="p-2 rounded border border-slate-700 hover:border-gov-gold text-slate-200 hover:text-gov-gold transition flex items-center space-x-1 text-xs">
+            <i data-lucide="table-2" class="w-4 h-4"></i>
+            <span class="hidden md:inline">Listado</span>
+          </button>
+
+          <button onclick="switchOperation(state.currentSheet, 'create')" title="Agregar Nuevo Registro"
+            class="p-2 rounded border border-slate-700 hover:border-gov-gold text-slate-200 hover:text-gov-gold transition flex items-center space-x-1 text-xs">
+            <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+            <span class="hidden md:inline">Nuevo</span>
+          </button>
+
+          <button onclick="syncAllData(true)" title="Sincronizar con Google Sheets"
+            class="p-2 rounded border border-slate-700 hover:border-gov-gold text-slate-200 hover:text-gov-gold transition flex items-center space-x-1 text-xs">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span class="hidden md:inline">Sincronizar</span>
+          </button>
+
+          <button id="btnExportCsv" onclick="exportCurrentCSV()" title="Exportar CSV"
+            class="p-2 rounded border border-slate-700 hover:border-gov-gold text-slate-200 hover:text-gov-gold transition flex items-center space-x-1 text-xs">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span class="hidden md:inline">CSV</span>
+          </button>
+
+          <div class="h-5 w-px bg-slate-700 mx-1"></div>
+
+          <button onclick="logoutSession()" title="Cerrar Sesión"
+            class="px-2.5 py-1.5 rounded border border-gov-gold/70 bg-gov-blueHover hover:bg-gov-gold hover:text-gov-blue text-white transition flex items-center space-x-1 text-xs font-semibold">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Cerrar Sesión</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CUERPO PRINCIPAL: SIDEBAR IZQUIERDO + ÁREA CENTRAL DERECHA -->
+    <div class="flex-grow flex relative">
+
+      <!-- SIDEBAR LATERAL IZQUIERDO -->
+      <aside id="sidebar"
+        class="w-64 bg-white border-r border-gov-border flex-shrink-0 flex flex-col justify-between fixed lg:static inset-y-0 left-0 z-20 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 pt-14 lg:pt-0">
+        <div class="p-4 overflow-y-auto flex-grow">
+          <div class="pb-2.5 mb-3 border-b border-gov-border flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-gov-blue">Módulos del Sistema</span>
+            <span id="sidebarSheetCount" class="text-[10px] font-semibold px-1.5 py-0.5 bg-gov-blueLight text-gov-blue rounded border border-gov-border">0</span>
+          </div>
+
+          <!-- Árbol dinámico filtrado según el rol (admin vs user) -->
+          <nav id="sidebarTree" class="space-y-2"></nav>
+        </div>
+
+        <!-- Información de Sesión y Estado en Sidebar -->
+        <div class="p-3 border-t border-gov-border bg-slate-50/80 text-[11px] text-slate-600 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-gov-blue">Perfil Activo:</span>
+            <span id="sidebarRoleTag" class="font-bold text-gov-blue uppercase">ADMIN</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>Permisos:</span>
+            <span id="sidebarPermSummary" class="text-[10px] font-semibold text-gov-goldDark">Control Total</span>
+          </div>
+          <div class="flex items-center justify-between pt-1 border-t border-slate-200">
+            <span>Registros hoja:</span>
+            <span id="sidebarRowCount" class="font-mono font-bold text-slate-800">0</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ÁREA CENTRAL DERECHA -->
+      <main class="flex-grow bg-white p-4 sm:p-6 overflow-x-hidden flex flex-col">
+
+        <!-- Breadcrumb y Título -->
+        <div class="pb-3 mb-4 border-b border-gov-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <div class="flex items-center space-x-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <span id="crumbSheet" class="text-gov-blue">-</span>
+              <span>/</span>
+              <span id="crumbAction" class="text-gov-goldDark">LISTAR REGISTROS</span>
+            </div>
+            <h2 id="viewTitle" class="text-lg font-bold text-gov-blue mt-0.5">Administración de Registros</h2>
+          </div>
+
+          <div id="topActionButtons" class="flex items-center space-x-2">
+            <button onclick="switchOperation(state.currentSheet, 'create')"
+              class="px-3.5 py-2 bg-gov-blue hover:bg-gov-blueHover text-white text-xs font-semibold rounded border-b-2 border-gov-gold flex items-center space-x-1.5 transition">
+              <i data-lucide="plus" class="w-4 h-4 text-gov-gold"></i>
+              <span>Agregar Registro</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUBVISTA A: LISTADO GENERAL -->
+        <div id="subviewList" class="space-y-4 fade-in">
+          <!-- KPIs -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-3 border border-gov-border rounded bg-slate-50/50 border-l-4 border-l-gov-blue">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Total en Hoja</p>
+              <p id="kpiTotal" class="text-lg font-bold text-gov-blue mt-0.5">0</p>
+            </div>
+            <div class="p-3 border border-gov-border rounded bg-slate-50/50 border-l-4 border-l-gov-gold">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Registros Filtrados</p>
+              <p id="kpiFiltered" class="text-lg font-bold text-slate-800 mt-0.5">0</p>
+            </div>
+            <div class="p-3 border border-gov-border rounded bg-slate-50/50 border-l-4 border-l-gov-blue">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Suma Valor Adquisición</p>
+              <p id="kpiValueSum" class="text-base sm:text-lg font-bold text-gov-blue mt-0.5 font-mono">L 0.00</p>
+            </div>
+            <div class="p-3 border border-gov-border rounded bg-slate-50/50 border-l-4 border-l-gov-gold">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Columnas Esquema</p>
+              <p id="kpiCols" class="text-lg font-bold text-slate-800 mt-0.5">0</p>
+            </div>
+          </div>
+
+          <!-- Filtros y Paginación -->
+          <div class="p-3 border border-gov-border rounded bg-white flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-grow">
+              <div class="relative flex-grow max-w-md">
+                <input type="text" id="tableSearchInput" oninput="handleTableFilter()"
+                  placeholder="Filtrar por ficha, serie, identidad, nombre, marca, descripción..."
+                  class="w-full pl-8 pr-7 py-1.5 text-xs border border-gov-border rounded focus:border-gov-blue outline-none" />
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2"></i>
+                <button id="btnClearFilter" onclick="clearTableFilter()" class="hidden absolute right-2 top-2 text-slate-400 hover:text-slate-700">
+                  <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+
+              <select id="dynamicStatusFilter" onchange="handleTableFilter()"
+                class="hidden px-2.5 py-1.5 text-xs border border-gov-border rounded bg-white focus:border-gov-blue outline-none">
+                <option value="">Todos los Estados</option>
+              </select>
+            </div>
+
+            <div class="flex items-center space-x-2 text-xs text-slate-600">
+              <span>Mostrar:</span>
+              <select id="pageSizeSelect" onchange="changePageSize()" class="px-2 py-1 border border-gov-border rounded bg-white font-semibold">
+                <option value="15">15</option>
+                <option value="25" selected>25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+              <span>filas</span>
+            </div>
+          </div>
+
+          <!-- Tabla con Bordes Finos -->
+          <div class="border border-gov-border rounded overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead id="tableHead" class="bg-gov-blue text-white uppercase tracking-wider text-[11px]"></thead>
+                <tbody id="tableBody" class="divide-y divide-gov-border bg-white"></tbody>
+              </table>
+            </div>
+
+            <div class="px-4 py-2.5 bg-slate-50 border-t border-gov-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-600">
+              <div id="paginationInfo">Mostrando 0 a 0 de 0 registros</div>
+              <div class="flex items-center space-x-1">
+                <button id="btnPrevPage" onclick="prevPage()" class="px-2.5 py-1 border border-gov-border rounded bg-white hover:bg-slate-100 disabled:opacity-40 font-medium">
+                  &laquo; Anterior
+                </button>
+                <span id="pageIndicator" class="px-3 py-1 font-semibold text-gov-blue">Página 1</span>
+                <button id="btnNextPage" onclick="nextPage()" class="px-2.5 py-1 border border-gov-border rounded bg-white hover:bg-slate-100 disabled:opacity-40 font-medium">
+                  Siguiente &raquo;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBVISTA B: SELECTOR DE REGISTRO (SOLO ROL ADMIN) -->
+        <div id="subviewLookup" class="hidden space-y-4 fade-in">
+          <div class="p-4 border border-gov-border rounded bg-slate-50/60">
+            <label class="block text-xs font-bold text-gov-blue uppercase tracking-wide mb-1.5">
+              Localizar Registro en <span id="lookupSheetLabel" class="underline"></span>
+            </label>
+            <p class="text-xs text-slate-600 mb-3">
+              Escriba cualquier dato identificador (Número de Ficha, Serie, Identidad, Nombre o Descripción) y seleccione el registro:
+            </p>
+            <div class="relative max-w-xl">
+              <input type="text" id="lookupInput" oninput="renderLookupResults()"
+                placeholder="Buscar registro a procesar..."
+                class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-gov-border rounded focus:border-gov-blue outline-none" />
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+            </div>
+          </div>
+
+          <div id="lookupResultsContainer" class="border border-gov-border rounded divide-y divide-gov-border bg-white"></div>
+        </div>
+
+        <!-- SUBVISTA C: FORMULARIO INTEGRADO (CREATE PARA TODOS / EDIT SOLO ADMIN) -->
+        <div id="subviewForm" class="hidden fade-in">
+          <form id="crudForm" onsubmit="handleFormSubmit(event)" class="border border-gov-border rounded bg-white overflow-hidden">
+            <div class="px-4 py-3 bg-slate-50 border-b border-gov-border flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <span id="formModeBadge" class="px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-gov-blue text-white">NUEVO</span>
+                <span id="formRowBadge" class="hidden text-xs font-mono text-slate-500">Fila #0</span>
+              </div>
+              <button type="button" onclick="switchOperation(state.currentSheet, 'list')" class="text-xs font-semibold text-gov-blue hover:underline flex items-center space-x-1">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                <span>Volver al listado</span>
+              </button>
+            </div>
+
+            <div id="dynamicFormFields" class="p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-gov-border flex items-center justify-end space-x-3">
+              <button type="button" onclick="switchOperation(state.currentSheet, 'list')"
+                class="px-4 py-2 border border-gov-border bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded transition">
+                Cancelar
+              </button>
+              <button type="submit" id="btnSaveRecord"
+                class="px-5 py-2 bg-gov-blue hover:bg-gov-blueHover text-white text-xs font-bold uppercase tracking-wider rounded border-b-2 border-gov-gold flex items-center space-x-1.5 transition">
+                <i data-lucide="save" class="w-4 h-4 text-gov-gold"></i>
+                <span>Guardar en Google Sheets</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- SUBVISTA D: CONFIRMACIÓN DE ELIMINACIÓN (SOLO ROL ADMIN) -->
+        <div id="subviewDelete" class="hidden max-w-2xl fade-in">
+          <div class="border border-gov-gold rounded bg-white overflow-hidden">
+            <div class="px-5 py-3.5 bg-gov-blue text-white border-b-2 border-gov-gold flex items-center space-x-2">
+              <i data-lucide="alert-octagon" class="w-5 h-5 text-gov-gold"></i>
+              <h3 class="font-bold text-sm">Confirmar Eliminación Permanente de Registro</h3>
+            </div>
+            <div class="p-5 space-y-4">
+              <p class="text-xs text-slate-700">
+                Está a punto de eliminar físicamente la fila <strong id="deleteRowNumber" class="font-mono text-gov-blue"></strong> de la hoja <strong id="deleteSheetName"></strong>. Esta acción no se puede deshacer en Google Sheets.
+              </p>
+              <div id="deletePreviewBox" class="p-3 bg-slate-50 border border-gov-border rounded text-xs grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+              <div class="flex items-center justify-end space-x-3 pt-2">
+                <button type="button" onclick="switchOperation(state.currentSheet, 'list')"
+                  class="px-4 py-2 border border-gov-border bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded">
+                  Cancelar
+                </button>
+                <button type="button" id="btnConfirmDelete" onclick="executeDelete()"
+                  class="px-5 py-2 bg-gov-blue hover:bg-gov-blueHover text-white text-xs font-bold uppercase tracking-wider rounded border-b-2 border-gov-gold flex items-center space-x-1.5">
+                  <i data-lucide="trash-2" class="w-4 h-4 text-gov-gold"></i>
+                  <span>Eliminar Definitivamente</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- FOOTER INSTITUCIONAL -->
+    <footer class="bg-white border-t border-gov-border px-4 sm:px-6 py-2.5 text-[11px] text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center space-x-2">
+        <span class="font-bold text-gov-blue">MI EMPRESA — SGD v2.1</span>
+        <span>•</span>
+        <span>Sistema Gestor de Datos</span>
+      </div>
+      <div id="footerSyncStatus" class="font-mono text-slate-400">Conectado</div>
+    </footer>
+  </div>
+
+  <!-- OVERLAY DE CARGA Y NOTIFICACIONES -->
+  <div id="loadingOverlay" class="hidden fixed inset-0 bg-gov-blueDark/40 backdrop-blur-[1px] z-50 flex items-center justify-center">
+    <div class="bg-white border border-gov-border px-5 py-4 rounded shadow-lg flex items-center space-x-3">
+      <div class="w-5 h-5 border-2 border-gov-blue border-t-gov-gold rounded-full animate-spin"></div>
+      <span id="loadingText" class="text-xs font-bold text-gov-blue uppercase tracking-wider">Sincronizando...</span>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-12 right-4 z-50 space-y-2"></div>
+
+  <!-- ======================================================================= -->
+  <!-- LÓGICA DE CONTROL DE ROLES (ADMIN / USER) + CLIENTE GOOGLE APPS SCRIPT  -->
+  <!-- ======================================================================= -->
+  <script>
+    // Configuración predeterminada de tu implementación Apps Script
+    const DEFAULT_CONFIG = {
+      URL: 'https://script.google.com/macros/s/AKfycbyzFS17RpqhVgfK4s4ovut4grFotPq3OewFOYytz8k8qOUF_yN0mTqgPUDHJbtvH73v/exec',
+      TOKEN: 'SGD_TOKEN_2026_SEGURO'
+    };
+
+    const STORAGE_KEYS = {
+      URL: 'sgd_me_api_url',
+      TOKEN: 'sgd_me_api_token',
+      SESSION_USER: 'sgd_me_session_user'
+    };
+
+    // Definición estricta de usuarios y permisos (RBAC)
+    const USERS_DB = {
+      admin: {
+        username: 'admin',
+        role: 'admin',
+        roleLabel: 'Administrador',
+        permSummary: 'Control Total (CRUD)',
+        allowedActions: ['list', 'create', 'edit', 'delete']
+      },
+      user: {
+        username: 'user',
+        role: 'user',
+        roleLabel: 'Asistente',
+        permSummary: 'Listar y Agregar',
+        allowedActions: ['list', 'create']
+      }
+    };
+
+    const state = {
+      apiUrl: '',
+      apiToken: '',
+      currentUser: null, // Objeto de USERS_DB
+      sheetsMeta: [],
+      currentSheet: '',
+      currentAction: 'list',
+      headers: [],
+      allRows: [],
+      filteredRows: [],
+      page: 1,
+      pageSize: 25,
+      selectedRow: null
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      // Cargar URL y Token (desde localStorage o valores predeterminados)
+      state.apiUrl = localStorage.getItem(STORAGE_KEYS.URL) || DEFAULT_CONFIG.URL;
+      state.apiToken = localStorage.getItem(STORAGE_KEYS.TOKEN) || DEFAULT_CONFIG.TOKEN;
+
+      document.getElementById('configApiUrl').value = state.apiUrl;
+      document.getElementById('configApiToken').value = state.apiToken;
+
+      // Verificar si hay una sesión activa previa
+      const savedUserKey = sessionStorage.getItem(STORAGE_KEYS.SESSION_USER);
+      if (savedUserKey && USERS_DB[savedUserKey]) {
+        startAuthenticatedSession(USERS_DB[savedUserKey]);
+      }
+    });
+
+    // =========================================================================
+    // 1. GESTIÓN DE LOGIN Y PERMISOS DE ROLES (ADMIN VS USER)
+    // =========================================================================
+    function quickFillUser(username) {
+      const input = document.getElementById('loginUsername');
+      input.value = username;
+      input.focus();
+    }
+
+    async function handleRoleLogin(e) {
+      e.preventDefault();
+      const rawUser = document.getElementById('loginUsername').value.trim().toLowerCase();
+      const errBox = document.getElementById('loginErrorBox');
+      errBox.classList.add('hidden');
+
+      if (!USERS_DB[rawUser]) {
+        errBox.classList.remove('hidden');
+        document.getElementById('loginErrorText').textContent =
+          `El usuario "${rawUser}" no está autorizado. Ingrese "admin" (Administrador) o "user" (Asistente).`;
+        return;
+      }
+
+      await startAuthenticatedSession(USERS_DB[rawUser]);
+    }
+
+    async function startAuthenticatedSession(userProfile) {
+      state.currentUser = userProfile;
+      sessionStorage.setItem(STORAGE_KEYS.SESSION_USER, userProfile.username);
+
+      // Actualizar distintivos visuales de rol en Header y Sidebar
+      document.getElementById('headerUserLabel').textContent = userProfile.username.toUpperCase();
+      document.getElementById('headerRoleLabel').textContent = userProfile.roleLabel;
+      document.getElementById('sidebarRoleTag').textContent = `${userProfile.username} (${userProfile.roleLabel})`;
+      document.getElementById('sidebarPermSummary').textContent = userProfile.permSummary;
+
+      showLoading(`Iniciando sesión como ${userProfile.roleLabel}...`);
+
+      try {
+        const metaUrl = `${state.apiUrl}?token=${encodeURIComponent(state.apiToken)}&action=meta`;
+        const res = await fetch(metaUrl);
+        const json = await res.json();
+
+        if (json.status !== 'success') {
+          throw new Error(json.message || 'Error al conectar con Google Apps Script.');
+        }
+
+        state.sheetsMeta = json.sheets || [];
+        document.getElementById('sidebarSheetCount').textContent = state.sheetsMeta.length;
+
+        // Cambiar de vista Login a Espacio de Trabajo
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('appShell').classList.remove('hidden');
+
+        if (state.sheetsMeta.length > 0) {
+          await loadSheetData(state.sheetsMeta[0].name, 'list');
+        } else {
+          showToast('No se encontraron hojas visibles en el documento.', 'error');
+        }
+      } catch (err) {
+        sessionStorage.removeItem(STORAGE_KEYS.SESSION_USER);
+        const errBox = document.getElementById('loginErrorBox');
+        errBox.classList.remove('hidden');
+        document.getElementById('loginErrorText').textContent =
+          `Error de conexión con la base de datos: ${err.message}. Verifique los parámetros en "Conexión API".`;
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function logoutSession() {
+      sessionStorage.removeItem(STORAGE_KEYS.SESSION_USER);
+      state.currentUser = null;
+      state.allRows = [];
+      document.getElementById('loginUsername').value = '';
+      document.getElementById('loginErrorBox').classList.add('hidden');
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function canPerform(action) {
+      return state.currentUser && state.currentUser.allowedActions.includes(action);
+    }
+
+    function toggleApiSettingsModal(show) {
+      document.getElementById('apiSettingsModal').classList.toggle('hidden', !show);
+      lucide.createIcons();
+    }
+
+    function saveApiSettings(e) {
+      e.preventDefault();
+      const newUrl = document.getElementById('configApiUrl').value.trim();
+      const newToken = document.getElementById('configApiToken').value.trim();
+      state.apiUrl = newUrl;
+      state.apiToken = newToken;
+      localStorage.setItem(STORAGE_KEYS.URL, newUrl);
+      localStorage.setItem(STORAGE_KEYS.TOKEN, newToken);
+      toggleApiSettingsModal(false);
+      showToast('Parámetros de conexión actualizados.', 'success');
+    }
+
+    // =========================================================================
+    // 2. SIDEBAR JERÁRQUICO FILTRADO POR ROL Y CARGA DE HOJAS
+    // =========================================================================
+    function renderSidebarTree() {
+      const container = document.getElementById('sidebarTree');
+      container.innerHTML = '';
+
+      const allOperations = [
+        { id: 'list', label: 'Listar / Consultar', icon: 'list' },
+        { id: 'create', label: 'Agregar Nuevo', icon: 'plus-square' },
+        { id: 'edit', label: 'Modificar Registro', icon: 'edit-3' },
+        { id: 'delete', label: 'Eliminar Registro', icon: 'trash-2' }
+      ];
+
+      // Filtrar operaciones estrictamente según el rol activo
+      const allowedOps = allOperations.filter(op => canPerform(op.id));
+
+      state.sheetsMeta.forEach(sheetObj => {
+        const isCurrentSheet = sheetObj.name === state.currentSheet;
+        const section = document.createElement('div');
+        section.className = 'border border-gov-border rounded overflow-hidden';
+
+        const headerBtn = document.createElement('button');
+        headerBtn.type = 'button';
+        headerBtn.onclick = () => switchOperation(sheetObj.name, 'list');
+        headerBtn.className = `w-full px-3 py-2 text-left text-xs font-bold flex items-center justify-between transition ${
+          isCurrentSheet ? 'bg-gov-blue text-white' : 'bg-slate-50 text-gov-blue hover:bg-gov-blueLight'
+        }`;
+        headerBtn.innerHTML = `
+          <span class="truncate flex items-center space-x-1.5">
+            <i data-lucide="folder-kanban" class="w-3.5 h-3.5 ${isCurrentSheet ? 'text-gov-gold' : 'text-gov-blue'}"></i>
+            <span>${escapeHtml(sheetObj.name)}</span>
+          </span>
+          <i data-lucide="${isCurrentSheet ? 'chevron-down' : 'chevron-right'}" class="w-3.5 h-3.5 opacity-80"></i>
+        `;
+        section.appendChild(headerBtn);
+
+        if (isCurrentSheet) {
+          const subList = document.createElement('div');
+          subList.className = 'bg-white divide-y divide-slate-100';
+
+          allowedOps.forEach(op => {
+            const isOpActive = state.currentAction === op.id;
+            const opBtn = document.createElement('button');
+            opBtn.type = 'button';
+            opBtn.onclick = () => switchOperation(sheetObj.name, op.id);
+            opBtn.className = `w-full pl-6 pr-3 py-2 text-left text-xs flex items-center space-x-2 transition ${
+              isOpActive
+                ? 'bg-gov-blueLight text-gov-blue font-bold border-l-4 border-l-gov-gold'
+                : 'text-slate-600 hover:bg-slate-50 hover:text-gov-blue'
+            }`;
+            opBtn.innerHTML = `
+              <i data-lucide="${op.icon}" class="w-3.5 h-3.5 ${isOpActive ? 'text-gov-blue' : 'text-slate-400'}"></i>
+              <span>${op.label}</span>
+            `;
+            subList.appendChild(opBtn);
+          });
+
+          section.appendChild(subList);
+        }
+
+        container.appendChild(section);
+      });
+
+      lucide.createIcons();
+    }
+
+    async function loadSheetData(sheetName, targetAction = 'list') {
+      showLoading(`Cargando registros de "${sheetName}"...`);
+      try {
+        const listUrl = `${state.apiUrl}?token=${encodeURIComponent(state.apiToken)}&action=list&sheet=${encodeURIComponent(sheetName)}`;
+        const res = await fetch(listUrl);
+        const json = await res.json();
+
+        if (json.status !== 'success') {
+          throw new Error(json.message || 'Error al obtener registros.');
+        }
+
+        state.currentSheet = sheetName;
+        state.headers = json.headers || [];
+        state.allRows = json.data || [];
+        state.filteredRows = [...state.allRows];
+        state.page = 1;
+
+        document.getElementById('sidebarRowCount').textContent = state.allRows.length.toLocaleString();
+        document.getElementById('footerSyncStatus').textContent =
+          `Sincronizado: ${new Date().toLocaleTimeString()} | Hoja: ${sheetName} | Rol: ${state.currentUser.roleLabel}`;
+
+        setupDynamicStatusFilter();
+        switchOperation(sheetName, targetAction, null, true);
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    async function syncAllData(notify = false) {
+      await loadSheetData(state.currentSheet, state.currentAction);
+      if (notify) showToast('Datos actualizados correctamente.', 'success');
+    }
+
+    async function switchOperation(sheetName, action, rowObj = null, skipFetch = false) {
+      // Bloqueo de seguridad si el rol "user" intenta acceder a edit/delete
+      if (!canPerform(action)) {
+        showToast('Su perfil de Asistente solo tiene permisos para Listar y Agregar registros.', 'error');
+        action = 'list';
+      }
+
+      if (sheetName !== state.currentSheet && !skipFetch) {
+        await loadSheetData(sheetName, action);
+        return;
+      }
+
+      state.currentAction = action;
+      state.selectedRow = rowObj;
+
+      const actionLabels = {
+        list: 'LISTAR REGISTROS',
+        create: 'AGREGAR NUEVO REGISTRO',
+        edit: 'MODIFICAR REGISTRO',
+        delete: 'ELIMINAR REGISTRO'
+      };
+      const viewTitles = {
+        list: `Listado General — ${sheetName}`,
+        create: `Nuevo Registro en ${sheetName}`,
+        edit: `Editar Registro en ${sheetName}`,
+        delete: `Eliminación en ${sheetName}`
+      };
+
+      document.getElementById('crumbSheet').textContent = sheetName;
+      document.getElementById('crumbAction').textContent = actionLabels[action] || action.toUpperCase();
+      document.getElementById('viewTitle').textContent = viewTitles[action] || sheetName;
+
+      ['subviewList', 'subviewLookup', 'subviewForm', 'subviewDelete'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById('topActionButtons').classList.toggle('hidden', action !== 'list');
+
+      if (action === 'list') {
+        document.getElementById('subviewList').classList.remove('hidden');
+        updateKPIs();
+        renderTable();
+      } else if (action === 'create') {
+        document.getElementById('subviewForm').classList.remove('hidden');
+        renderDynamicForm('create', null);
+      } else if (action === 'edit') {
+        if (rowObj) {
+          document.getElementById('subviewForm').classList.remove('hidden');
+          renderDynamicForm('edit', rowObj);
+        } else {
+          document.getElementById('subviewLookup').classList.remove('hidden');
+          document.getElementById('lookupSheetLabel').textContent = sheetName;
+          document.getElementById('lookupInput').value = '';
+          renderLookupResults();
+        }
+      } else if (action === 'delete') {
+        if (rowObj) {
+          document.getElementById('subviewDelete').classList.remove('hidden');
+          renderDeleteConfirmation(rowObj);
+        } else {
+          document.getElementById('subviewLookup').classList.remove('hidden');
+          document.getElementById('lookupSheetLabel').textContent = sheetName;
+          document.getElementById('lookupInput').value = '';
+          renderLookupResults();
+        }
+      }
+
+      renderSidebarTree();
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+    }
+
+    // =========================================================================
+    // 3. TABLA DE LISTADO, KPIs, BÚSQUEDA Y PAGINACIÓN
+    // =========================================================================
+    function setupDynamicStatusFilter() {
+      const select = document.getElementById('dynamicStatusFilter');
+      const statusCol = state.headers.find(h => h.toLowerCase().includes('estado'));
+
+      if (!statusCol) {
+        select.classList.add('hidden');
+        select.value = '';
+        return;
+      }
+
+      const uniqueValues = [...new Set(state.allRows.map(r => String(r[statusCol] || '').trim()).filter(Boolean))].sort();
+      select.innerHTML = `<option value="">Todos (${escapeHtml(statusCol)})</option>`;
+      uniqueValues.forEach(val => {
+        select.innerHTML += `<option value="${escapeHtml(val)}">${escapeHtml(val)}</option>`;
+      });
+      select.dataset.colName = statusCol;
+      select.classList.remove('hidden');
+    }
+
+    function handleTableFilter() {
+      const term = document.getElementById('tableSearchInput').value.toLowerCase().trim();
+      const statusSelect = document.getElementById('dynamicStatusFilter');
+      const statusVal = statusSelect.value;
+      const statusCol = statusSelect.dataset.colName;
+
+      document.getElementById('btnClearFilter').classList.toggle('hidden', !term);
+
+      state.filteredRows = state.allRows.filter(row => {
+        if (statusVal && statusCol && String(row[statusCol] || '').trim() !== statusVal) {
+          return false;
+        }
+        if (!term) return true;
+        return state.headers.some(h => String(row[h] || '').toLowerCase().includes(term));
+      });
+
+      state.page = 1;
+      updateKPIs();
+      renderTable();
+    }
+
+    function clearTableFilter() {
+      document.getElementById('tableSearchInput').value = '';
+      handleTableFilter();
+    }
+
+    function updateKPIs() {
+      document.getElementById('kpiTotal').textContent = state.allRows.length.toLocaleString();
+      document.getElementById('kpiFiltered').textContent = state.filteredRows.length.toLocaleString();
+      document.getElementById('kpiCols').textContent = state.headers.length;
+
+      const valCol = state.headers.find(h => h.toLowerCase().includes('valor') || h.toLowerCase().includes('precio') || h.toLowerCase().includes('monto'));
+      if (valCol) {
+        const sum = state.filteredRows.reduce((acc, r) => {
+          const num = parseFloat(String(r[valCol] || '0').replace(/[^0-9.-]+/g, ''));
+          return acc + (isNaN(num) ? 0 : num);
+        }, 0);
+        document.getElementById('kpiValueSum').textContent = 'L ' + sum.toLocaleString('es-HN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      } else {
+        document.getElementById('kpiValueSum').textContent = 'N/A';
+      }
+    }
+
+    function renderTable() {
+      const thead = document.getElementById('tableHead');
+      const tbody = document.getElementById('tableBody');
+      const showAdminActions = canPerform('edit') || canPerform('delete');
+
+      let headHtml = '<tr><th class="px-3 py-2.5 border-r border-slate-700 w-14 text-center">Fila</th>';
+      state.headers.forEach(h => {
+        headHtml += `<th class="px-3 py-2.5 border-r border-slate-700 whitespace-nowrap">${escapeHtml(h)}</th>`;
+      });
+      if (showAdminActions) {
+        headHtml += '<th class="px-3 py-2.5 text-center sticky right-0 bg-gov-blue">Acciones</th>';
+      }
+      headHtml += '</tr>';
+      thead.innerHTML = headHtml;
+
+      const total = state.filteredRows.length;
+      const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+      if (state.page > totalPages) state.page = totalPages;
+
+      const startIdx = (state.page - 1) * state.pageSize;
+      const pageSlice = state.filteredRows.slice(startIdx, startIdx + state.pageSize);
+
+      if (pageSlice.length === 0) {
+        const colSpan = state.headers.length + (showAdminActions ? 2 : 1);
+        tbody.innerHTML = `<tr><td colspan="${colSpan}" class="px-4 py-8 text-center text-slate-500">No se encontraron registros que coincidan con la búsqueda.</td></tr>`;
+      } else {
+        tbody.innerHTML = pageSlice.map(row => {
+          let cells = `<td class="px-3 py-2 border-r border-gov-border font-mono text-[11px] text-center text-slate-500 bg-slate-50/50">${row._rowIndex}</td>`;
+          state.headers.forEach(h => {
+            const val = row[h] !== undefined && row[h] !== null ? String(row[h]) : '';
+            cells += `<td class="px-3 py-2 border-r border-gov-border max-w-[260px] truncate" title="${escapeHtml(val)}">${escapeHtml(val)}</td>`;
+          });
+          if (showAdminActions) {
+            cells += `
+              <td class="px-3 py-1.5 text-center whitespace-nowrap sticky right-0 bg-white border-l border-gov-border">
+                <button onclick='triggerRowAction("edit", ${row._rowIndex})' title="Modificar fila ${row._rowIndex}"
+                  class="p-1 text-gov-blue hover:bg-gov-blueLight rounded border border-transparent hover:border-gov-border transition mr-1">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick='triggerRowAction("delete", ${row._rowIndex})' title="Eliminar fila ${row._rowIndex}"
+                  class="p-1 text-gov-goldDark hover:bg-gov-goldLight rounded border border-transparent hover:border-gov-gold transition">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </td>
+            `;
+          }
+          return `<tr class="hover:bg-gov-blueLight/40 transition">${cells}</tr>`;
+        }).join('');
+      }
+
+      const from = total === 0 ? 0 : startIdx + 1;
+      const to = Math.min(startIdx + state.pageSize, total);
+      document.getElementById('paginationInfo').textContent = `Mostrando ${from} a ${to} de ${total.toLocaleString()} registros`;
+      document.getElementById('pageIndicator').textContent = `Página ${state.page} de ${totalPages}`;
+      document.getElementById('btnPrevPage').disabled = state.page <= 1;
+      document.getElementById('btnNextPage').disabled = state.page >= totalPages;
+
+      lucide.createIcons();
+    }
+
+    function triggerRowAction(action, rowIndex) {
+      if (!canPerform(action)) return;
+      const rowObj = state.allRows.find(r => r._rowIndex === rowIndex);
+      if (rowObj) {
+        switchOperation(state.currentSheet, action, rowObj);
+      }
+    }
+
+    function changePageSize() {
+      state.pageSize = parseInt(document.getElementById('pageSizeSelect').value, 10) || 25;
+      state.page = 1;
+      renderTable();
+    }
+
+    function prevPage() { if (state.page > 1) { state.page--; renderTable(); } }
+    function nextPage() {
+      const maxPage = Math.ceil(state.filteredRows.length / state.pageSize);
+      if (state.page < maxPage) { state.page++; renderTable(); }
+    }
+
+    // =========================================================================
+    // 4. BUSCADOR DIRECTO (SOLO ADMIN)
+    // =========================================================================
+    function renderLookupResults() {
+      const q = document.getElementById('lookupInput').value.toLowerCase().trim();
+      const container = document.getElementById('lookupResultsContainer');
+
+      const matches = q
+        ? state.allRows.filter(r => state.headers.some(h => String(r[h] || '').toLowerCase().includes(q))).slice(0, 20)
+        : state.allRows.slice(0, 15);
+
+      if (matches.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">No hay registros coincidentes.</div>`;
+        return;
+      }
+
+      const previewCols = state.headers.slice(0, 5);
+      container.innerHTML = matches.map(row => {
+        const summary = previewCols.map(c => `<span class="mr-3"><strong>${escapeHtml(c)}:</strong> ${escapeHtml(String(row[c] || '-'))}</span>`).join('');
+        const isDelete = state.currentAction === 'delete';
+        return `
+          <div class="p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50">
+            <div class="text-xs text-slate-700">
+              <span class="inline-block px-1.5 py-0.5 mr-2 font-mono text-[10px] font-bold bg-gov-blueLight text-gov-blue rounded border border-gov-border">Fila #${row._rowIndex}</span>
+              ${summary}
+            </div>
+            <button onclick='triggerRowAction("${state.currentAction}", ${row._rowIndex})'
+              class="px-3 py-1.5 text-xs font-semibold rounded shrink-0 bg-gov-blue hover:bg-gov-blueHover text-white border-b-2 border-gov-gold">
+              ${isDelete ? 'Seleccionar para Eliminar' : 'Editar este Registro'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. FORMULARIO DINÁMICO Y ELIMINACIÓN
+    // =========================================================================
+    function renderDynamicForm(mode, rowObj) {
+      const badge = document.getElementById('formModeBadge');
+      const rowBadge = document.getElementById('formRowBadge');
+      const container = document.getElementById('dynamicFormFields');
+
+      if (mode === 'edit' && rowObj) {
+        badge.textContent = 'MODIFICAR';
+        badge.className = 'px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-gov-gold text-gov-blue';
+        rowBadge.textContent = `Fila #${rowObj._rowIndex}`;
+        rowBadge.classList.remove('hidden');
+      } else {
+        badge.textContent = 'NUEVO REGISTRO';
+        badge.className = 'px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-gov-blue text-white';
+        rowBadge.classList.add('hidden');
+      }
+
+      container.innerHTML = state.headers.map(header => {
+        const val = (mode === 'edit' && rowObj && rowObj[header] !== undefined) ? rowObj[header] : '';
+        const lower = header.toLowerCase();
+        const isLongText = lower.includes('observacion') || lower.includes('desc código') || lower.includes('descripción institución') || lower.includes('espacio');
+
+        if (isLongText) {
+          return `
+            <div class="md:col-span-2 lg:col-span-3">
+              <label class="block text-[11px] font-bold text-gov-blue uppercase tracking-wide mb-1">${escapeHtml(header)}</label>
+              <textarea name="${escapeHtml(header)}" rows="2"
+                class="w-full px-3 py-1.5 text-xs border border-gov-border rounded focus:border-gov-blue outline-none">${escapeHtml(String(val))}</textarea>
+            </div>
+          `;
+        }
+
+        return `
+          <div>
+            <label class="block text-[11px] font-bold text-gov-blue uppercase tracking-wide mb-1">${escapeHtml(header)}</label>
+            <input type="text" name="${escapeHtml(header)}" value="${escapeHtml(String(val))}"
+              class="w-full px-3 py-1.5 text-xs border border-gov-border rounded focus:border-gov-blue outline-none" />
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      const isEdit = state.currentAction === 'edit' && state.selectedRow;
+      if (isEdit && !canPerform('edit')) return;
+      if (!isEdit && !canPerform('create')) return;
+
+      const formData = new FormData(e.target);
+      const dataObj = {};
+      state.headers.forEach(h => {
+        dataObj[h] = formData.get(h) ?? '';
+      });
+
+      const payload = {
+        token: state.apiToken,
+        action: isEdit ? 'update' : 'create',
+        sheet: state.currentSheet,
+        data: dataObj
+      };
+      if (isEdit) {
+        payload.rowIndex = state.selectedRow._rowIndex;
+      }
+
+      showLoading(isEdit ? 'Actualizando fila en Google Sheets...' : 'Insertando nuevo registro...');
+      try {
+        const res = await fetch(state.apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+
+        if (json.status !== 'success') {
+          throw new Error(json.message || 'Error al guardar los datos.');
+        }
+
+        showToast(json.message || 'Registro guardado con éxito.', 'success');
+        await loadSheetData(state.currentSheet, 'list');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function renderDeleteConfirmation(rowObj) {
+      document.getElementById('deleteRowNumber').textContent = `#${rowObj._rowIndex}`;
+      document.getElementById('deleteSheetName').textContent = state.currentSheet;
+
+      const preview = document.getElementById('deletePreviewBox');
+      preview.innerHTML = state.headers.slice(0, 10).map(h => `
+        <div>
+          <span class="font-bold text-gov-blue">${escapeHtml(h)}:</span>
+          <span class="text-slate-700">${escapeHtml(String(rowObj[h] || '-'))}</span>
+        </div>
+      `).join('');
+    }
+
+    async function executeDelete() {
+      if (!canPerform('delete') || !state.selectedRow) return;
+      const payload = {
+        token: state.apiToken,
+        action: 'delete',
+        sheet: state.currentSheet,
+        rowIndex: state.selectedRow._rowIndex
+      };
+
+      showLoading('Eliminando registro de Google Sheets...');
+      try {
+        const res = await fetch(state.apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+
+        if (json.status !== 'success') {
+          throw new Error(json.message || 'No se pudo eliminar el registro.');
+        }
+
+        showToast(json.message || 'Registro eliminado.', 'success');
+        await loadSheetData(state.currentSheet, 'list');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    // =========================================================================
+    // 6. EXPORTACIÓN CSV Y UTILIDADES
+    // =========================================================================
+    function exportCurrentCSV() {
+      if (!state.filteredRows.length) {
+        showToast('No hay registros para exportar.', 'info');
+        return;
+      }
+      const csvRows = [];
+      csvRows.push(state.headers.map(h => `"${String(h).replace(/"/g, '""')}"`).join(','));
+
+      state.filteredRows.forEach(row => {
+        const line = state.headers.map(h => `"${String(row[h] ?? '').replace(/"/g, '""')}"`).join(',');
+        csvRows.push(line);
+      });
+
+      const blob = new Blob(['﻿' + csvRows.join('
+')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `MiEmpresa_${state.currentSheet.replace(/\s+/g, '_')}_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+    }
+
+    function showLoading(text) {
+      document.getElementById('loadingText').textContent = text;
+      document.getElementById('loadingOverlay').classList.remove('hidden');
+    }
+
+    function hideLoading() {
+      document.getElementById('loadingOverlay').classList.add('hidden');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        success: 'bg-gov-blue text-white border-l-4 border-l-gov-gold',
+        error: 'bg-gov-blueDark text-white border-l-4 border-l-gov-gold',
+        info: 'bg-slate-800 text-white border-l-4 border-l-gov-gold'
+      };
+      const el = document.createElement('div');
+      el.className = `${colors[type] || colors.info} px-4 py-3 rounded shadow-lg text-xs font-medium max-w-sm fade-in`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
